@@ -1,9 +1,8 @@
 const $ = (s, el = document) => el.querySelector(s)
-const KUNCI = 'latihan-speaking'
+const KUNCI = 'latihan-speaking-30'
 const PER_MINGGU = 5
 const stabilo = s => s.replace(/\*([^*]+)\*/g, '<mark>$1</mark>').replace(/\[([^|\]]*)[^\]]*\]/g, '$1')
 const stabiloYang = s => s.replace(/\byang\b/gi, '<mark>$&</mark>')
-const setara = s => s.replace(/\[([^\]]*)\]/g, (_, isi) => isi.replaceAll('|', '/')).replace(/\*/g, '')
 const polos = s => stabilo(s).replace(/<[^>]*>|[()]/g, '')
 
 function bacaSelesai() {
@@ -18,7 +17,7 @@ let bersihkan = [] // dijalankan saat pindah hari: hentikan timer dan rekaman
 
 // ---------- suara ----------
 // Kata yang punya dua bunyi: tanpa kalimatnya, mesin suara bisa memilih bunyi yang salah.
-const EJA_SUARA = { read: 'red', live: 'liv', lives: 'livz' }
+const EJA_SUARA = { live: 'liv', lives: 'livz' }
 function ucapkan(teks, pesan, lambat) {
   tulis(pesan, '')
   if (!window.speechSynthesis) return tulis(pesan, 'Browser ini tidak bisa membacakan teks.', 'galat')
@@ -26,7 +25,9 @@ function ucapkan(teks, pesan, lambat) {
   const u = new SpeechSynthesisUtterance(teks)
   u.lang = 'en-US'
   u.rate = lambat ? 0.7 : 0.95
-  const suara = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith('en'))
+  const inggris = speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'))
+  // Suara lokal dulu: suara online Chrome berhenti di tengah teks panjang.
+  const suara = inggris.find(v => v.localService && /en.US/.test(v.lang)) || inggris.find(v => v.localService) || inggris[0]
   if (suara) u.voice = suara
   u.onerror = e => {
     if (!['canceled', 'interrupted'].includes(e.error)) tulis(pesan, 'Suara tidak bisa diputar. Pastikan suara bahasa Inggris terpasang di perangkatmu.', 'galat')
@@ -117,12 +118,28 @@ function gambarMenu() {
     }).join('')}</div></div>`).join('')
 }
 
+const kartuKata = teks => `<div class="ucapan">${teks.match(/[a-z]+(?:'[a-z]+)*/gi).map(k =>
+  `<button class="kata" aria-label="Dengarkan kata ${k}"><span lang="en">${k}</span><small>${UCAP[k.toLowerCase()]}</small></button>`).join('')}</div>`
+
+// Teks Inggris dengan suara dan cara ucap. Untuk teks panjang, kartu katanya dilipat.
+const contohUcap = (teks, tampil = teks, panjang = false) => `<div class="contoh" data-teks="${teks.replaceAll('"', '&quot;')}">
+  <p class="${panjang ? 'bacaan' : 'inggris'}" lang="en">${tampil}</p>
+  <div class="aksi"><button class="putar">Dengarkan</button><button class="lambat">Dengarkan pelan</button></div>
+  ${panjang ? `<details><summary>Cara ucap per kata</summary>${kartuKata(teks)}</details>` : kartuKata(teks)}
+  <p class="hasil" role="status"></p>
+</div>`
+
+const BUKA = 'Lihat jawaban dan cara ucap'
+const tersembunyi = (isi, label = BUKA) => `<button class="lihat" aria-expanded="false" data-label="${label}">${label}</button><div class="jawaban" hidden>${isi}</div>`
+
+const kepala = (judul, menit) => `<div class="kepala"><h3>${judul}</h3><button class="timer" data-menit="${menit}"></button></div>`
+
 function buka(n) {
   bersihkan.forEach(f => f()); bersihkan = []
   window.speechSynthesis?.cancel()
   aktif = n
   const h = HARI[n], p = POLA[h.pola]
-  const menitRekam = n >= 15 ? 2 : 1
+  const menitRekam = n >= 15 ? 3 : 2
   gambarMenu()
   $('#isi').innerHTML = `
     <div class="pola">
@@ -130,75 +147,65 @@ function buka(n) {
       <p class="besar">${stabiloYang(p.id)}</p>
       <p class="besar" lang="en">${stabilo(p.en)}</p>
       <p>${p.cara}</p>
+      <p>Enam langkah, sekitar 30 menit. Boleh dibagi dua: langkah 1 sampai 3 pagi, sisanya malam.</p>
     </div>
     <section id="baca">
-      <div class="kepala"><h3>1. Baca dengan suara keras</h3><button class="timer"></button></div>
-      <p class="bacaan" lang="en">${h.baca}</p>
-      <div class="aksi"><button class="putar">Dengarkan contoh</button><button class="lambat">Dengarkan pelan</button></div>
-      <p class="hasil" role="status"></p>
+      ${kepala('1. Baca dengan suara keras', 5)}
+      <p>Dengarkan sekali, lalu baca tiga kali: pelan, biasa, lalu seolah bercerita ke teman.</p>
+      <div id="teks">${contohUcap(h.baca, h.baca, true)}</div>
     </section>
     <section id="cerita">
-      <div class="kepala"><h3>2. Ceritakan ulang</h3><button class="timer"></button></div>
-      <p>Tutup teksnya, lalu ceritakan isinya dengan 3 sampai 5 kalimat pendek. Tidak perlu sama persis.</p>
+      ${kepala('2. Ceritakan ulang', 4)}
+      <p>Tutup teksnya, lalu ceritakan isinya dengan kalimatmu sendiri. Ulangi sekali lagi dan tambahkan pendapatmu.</p>
       <ul class="kunci" lang="en" hidden>${h.kunci.map(k => `<li>${k}</li>`).join('')}</ul>
       <div class="aksi"><button class="utama tutup-teks">Tutup teks</button></div>
     </section>
     <section id="kalimat">
-      <div class="kepala"><h3>3. Ucapkan dalam bahasa Inggris</h3><button class="timer"></button></div>
-      <p>Ucapkan dulu dengan suara keras, baru lihat jawabannya. Setelah itu tirukan contohnya.</p>
-      <ol class="soal">${h.kalimat.map(([id]) => `<li>
+      ${kepala('3. Kalimat dengan “yang”', 5)}
+      <p>Ucapkan dulu dalam bahasa Inggris, baru lihat jawabannya. Setelah itu tirukan contohnya.</p>
+      <ol class="soal">${h.kalimat.map(([id, kode, utama, ...lain]) => `<li>
         <h4>${stabiloYang(id)}</h4>
-        <button class="lihat" aria-expanded="false">Lihat jawaban dan cara ucap</button>
-        <div class="jawaban" hidden></div>
-        <p class="hasil" role="status"></p>
+        ${tersembunyi(`${contohUcap(polos(utama), stabilo(utama))}
+          <p>${POLA[kode].cara}</p>
+          ${lain.length ? `<p>Juga benar: <span lang="en">${lain.join(' ').replaceAll('*', '')}</span></p>` : ''}`)}
       </li>`).join('')}</ol>
     </section>
-    <section id="bicara">
-      <div class="kepala"><h3>4. Bicara ${menitRekam} menit</h3></div>
-      <p class="bacaan" lang="en">${h.tanya}</p>
-      <p>Awalan yang bisa kamu pakai:</p>
-      <ul class="kunci" lang="en">${h.bantu.map(b => `<li>${b}</li>`).join('')}</ul>
-      <div class="aksi"><button class="rekam">Rekam</button><button class="putar">Dengarkan pertanyaan</button></div>
+    <section id="siap">
+      ${kepala('4. Kalimat siap pakai', 4)}
+      <p>Hafalkan sebagai satu kesatuan, tanpa menerjemahkan kata per kata.</p>
+      <ol class="soal">${h.siap.map(([id, en]) => `<li><h4>${id}</h4>${tersembunyi(contohUcap(en))}</li>`).join('')}</ol>
+    </section>
+    <section id="percakapan">
+      ${kepala('5. Percakapan', 6)}
+      <p>Dengarkan lawan bicaramu, lalu balas dengan suara keras sesuai petunjuk. Ulangi dari awal tanpa melihat contoh.</p>
+      <ol class="soal">${h.dialog.map(([ucapan, petunjuk, balas]) => `<li>
+        <p class="lawan">${h.lawan}</p>
+        ${contohUcap(ucapan, ucapan, true)}
+        <h4>Giliranmu: ${petunjuk}</h4>
+        ${tersembunyi(contohUcap(balas), 'Lihat contoh balasan')}
+      </li>`).join('')}</ol>
+    </section>
+    <section id="tugas">
+      ${kepala('6. Tugas hari ini', 6)}
+      <p class="soal-tugas">${h.tugas.soal}</p>
+      <ul class="kunci">${h.tugas.syarat.map(b => `<li>${b}</li>`).join('')}</ul>
+      <p>Siapkan 3 kata kunci saja, jangan menulis naskah. Rekam maksimal ${menitRekam} menit, dengarkan, perbaiki satu hal, lalu rekam lagi.</p>
+      <div class="aksi"><button class="rekam">Rekam</button></div>
       <p class="hasil" role="status"></p>
       <div class="rekaman"></div>
+      ${tersembunyi(contohUcap(h.tugas.contoh, h.tugas.contoh, true), 'Lihat contoh jawaban')}
     </section>
     <p class="tutup"><button class="utama" id="tandai"></button></p>`
 
-  const baca = $('#baca'), cerita = $('#cerita'), bicara = $('#bicara')
-  pasangTimer($('.timer', baca), 3)
-  pasangTimer($('.timer', cerita), 4)
-  pasangTimer($('.timer', $('#kalimat')), 3)
-  pasangRekaman(bicara, menitRekam * 60)
-  $('.putar', baca).onclick = () => ucapkan(h.baca, $('.hasil', baca))
-  $('.lambat', baca).onclick = () => ucapkan(h.baca, $('.hasil', baca), true)
-  $('.putar', bicara).onclick = () => ucapkan(h.tanya, $('.hasil', bicara))
-  $('.tutup-teks', cerita).onclick = e => {
-    const tutup = !$('.bacaan', baca).hidden
-    $('.bacaan', baca).hidden = tutup
-    $('.kunci', cerita).hidden = !tutup
+  document.querySelectorAll('.timer').forEach(t => pasangTimer(t, Number(t.dataset.menit)))
+  pasangRekaman($('#tugas'), menitRekam * 60)
+  $('.tutup-teks').onclick = e => {
+    const tutup = !$('#teks').hidden
+    $('#teks').hidden = tutup
+    $('#cerita .kunci').hidden = !tutup
     e.target.textContent = tutup ? 'Buka teks lagi' : 'Tutup teks'
     window.speechSynthesis?.cancel()
   }
-
-  document.querySelectorAll('.soal li').forEach((li, i) => {
-    const [, kode, ...jawaban] = h.kalimat[i]
-    const pesan = $('.hasil', li), kotak = $('.jawaban', li), lihat = $('.lihat', li)
-    const teks = polos(jawaban[0])
-    kotak.innerHTML = `
-      <p class="inggris" lang="en">${stabilo(jawaban[0])}</p>
-      <div class="ucapan">${teks.match(/[a-z']+/gi).map(k => `<button aria-label="Dengarkan kata ${k}"><span lang="en">${k}</span><small>${UCAP[k.toLowerCase()]}</small></button>`).join('')}</div>
-      <div class="aksi"><button class="utama putar">Dengarkan kalimat</button><button class="lambat">Dengarkan pelan</button></div>
-      <p>${POLA[kode].cara}</p>
-      ${jawaban.length > 1 ? `<p>Juga benar: <span lang="en">${jawaban.slice(1).map(setara).join(' ')}</span></p>` : ''}`
-    $('.putar', kotak).onclick = () => ucapkan(teks, pesan)
-    $('.lambat', kotak).onclick = () => ucapkan(teks, pesan, true)
-    kotak.querySelectorAll('.ucapan button').forEach(b => { const k = $('span', b).textContent; b.onclick = () => ucapkan(EJA_SUARA[k] || k, pesan, true) })
-    lihat.onclick = () => {
-      kotak.hidden = !kotak.hidden
-      lihat.setAttribute('aria-expanded', !kotak.hidden)
-      lihat.textContent = kotak.hidden ? 'Lihat jawaban dan cara ucap' : 'Tutup jawaban'
-    }
-  })
 
   const tandai = $('#tandai')
   const labelTandai = () => { tandai.textContent = bacaSelesai().includes(n) ? 'Batalkan tanda selesai' : `Tandai hari ${n + 1} selesai` }
@@ -211,6 +218,19 @@ function buka(n) {
   }
 }
 
+$('#isi').onclick = e => {
+  const b = e.target.closest('button'), contoh = b?.closest('.contoh')
+  if (!b) return
+  if (b.matches('.lihat')) {
+    const kotak = b.nextElementSibling
+    kotak.hidden = !kotak.hidden
+    b.setAttribute('aria-expanded', !kotak.hidden)
+    b.textContent = kotak.hidden ? b.dataset.label : 'Tutup jawaban'
+  } else if (contoh) {
+    const k = b.matches('.kata') && $('span', b).textContent
+    ucapkan(k ? EJA_SUARA[k] || k : contoh.dataset.teks, $('.hasil', contoh), !b.matches('.putar'))
+  }
+}
 $('#hari').onclick = e => {
   const b = e.target.closest('button')
   if (b) { buka(Number(b.dataset.n)); $('#isi').focus() }

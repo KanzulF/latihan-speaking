@@ -1,8 +1,8 @@
 # Latihan speaking
 
-Latihan bicara bahasa Inggris 15 menit per hari, 20 hari, dengan fokus pada pengganti kata "yang".
+Latihan bicara bahasa Inggris 30 menit per hari, 30 hari: percakapan sehari-hari, kantor, dan klien, dengan fokus pada pengganti kata "yang".
 
-- Buka: klik dua kali `index.html`, atau https://latihan-speaking-kanzul.web.app
-- Materi: `data.js`. Cara ucap per kata: `ucap.js` (setiap kata di jawaban pertama wajib ada).
+- Buka: klik dua kali `public/index.html`, atau https://latihan-speaking-kanzul.web.app
+- Materi: `public/data.js`. Setelah mengubah teks Inggris, jalankan `npm install` (sekali) lalu `npm run ucap` untuk membuat ulang `public/ucap.js`.
 - Tes: `node test.mjs` (tes browser memakai Playwright dari `../belajar-react`)
 - Pasang: `firebase deploy --only hosting`

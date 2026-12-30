@@ -53,3 +53,9 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 dt { font-weight: 700; color: var(--tinta); margin-top: .75rem; }
 dd { margin: 0; }
 [hidden] { display: none !important; }
+.soal h4 { margin-top: .75rem; }
+.soal li > h4:first-child { margin-top: 0; }
+.lawan { font-weight: 700; color: var(--redup); margin: 0; }
+.soal-tugas { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.contoh .aksi { margin-bottom: .75rem; }
+#tugas > .lihat { margin-top: 1rem; }

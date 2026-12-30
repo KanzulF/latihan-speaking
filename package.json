@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"ucap":"node buat-ucap.mjs","test":"node test.mjs"},"devDependencies":{"cmu-pronouncing-dictionary":"^3.0.0"}}
