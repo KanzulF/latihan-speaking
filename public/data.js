@@ -1,4 +1,5 @@
 // Penulisan jawaban: *...* = pengganti "yang" (diberi stabilo), (kata) = boleh dihapus, [a|b] = pilihan setara.
+// read_ = bentuk lampau (dibaca "réd"), close_ = dekat (dibaca "klous"). Garis bawahnya tidak ditampilkan.
 const POLA = {
   sifat: { nama: 'Sifat pindah ke depan', cara: 'Hapus “yang”, lalu taruh sifat sebelum bendanya.', id: 'kartu yang merah', en: 'the *red* card' },
   one: { nama: 'the ... one', cara: 'Kalau bendanya tidak disebut, pakai “one”.', id: 'yang biru', en: '*the* blue *one*' },
@@ -184,6 +185,7 @@ const HARI = [
       ['Saya menulis tentang rapat yang kemarin.', 'sifat', "I'm writing about *yesterday's* meeting."],
       ['Mohon cek bagian yang saya tandai.', 'subjek', 'Please check the part *(that)* I marked.', 'Please check the parts I highlighted.'],
       ['Ini versi yang terbaru.', 'sifat', 'This is the *latest* version.', 'This is the newest version.'],
+      ['File yang di folder itu sudah lama.', 'tempat', 'The file *in* that folder is old.'],
     ],
     siap: [['Mohon kabari paling lambat Jumat.', 'Please let me know by Friday.'], ['Maaf baru membalas.', 'Sorry for the late reply.'], ['Hubungi saya kalau ada pertanyaan.', 'Let me know if you have any questions.'], ['Apakah email saya sudah masuk?', 'Did you get my email?'], ['Saya kirim ulang sekarang.', "I'll send it again now."]],
     lawan: 'Rekan kerja', dialog: [
@@ -280,6 +282,7 @@ const HARI = [
       ['Kalian bisa lihat layar yang saya bagikan?', 'subjek', "Can you see the screen *(that)* I'm sharing?"],
       ['Saya mau menambahkan hal yang penting.', 'sifat', "I'd like to add something *important*.", 'I want to add an important thing.'],
       ['Ini keputusan yang kita ambil hari ini.', 'subjek', 'These are the decisions *(that)* we made today.', 'This is the decision we made today.'],
+      ['Orang yang di pojok kiri belum bicara.', 'tempat', "The person *in* the left corner hasn't spoken yet."],
     ],
     siap: [['Suara saya terdengar?', 'Can you hear me?'], ['Mikrofonmu masih mati.', "You're on mute."], ['Boleh saya tambahkan sesuatu?', 'Can I add something?'], ['Maaf, tadi saya memotong.', 'Sorry, I interrupted you.'], ['Kita lanjut ke topik berikutnya.', "Let's move on to the next topic."]],
     lawan: 'Pemimpin rapat', dialog: [
@@ -319,6 +322,7 @@ const HARI = [
       ['Kami bekerja dengan bisnis yang kecil.', 'sifat', 'We work with *small* businesses.'],
       ['Saya orang yang akan membantu Anda.', 'who', 'I am the person *who* will help you.', "I'm the one who will help you."],
       ['Ada website lain yang Anda suka?', 'subjek', 'Is there another website *(that)* you like?', 'Are there any websites you like?'],
+      ['Orang yang mencari kue biasanya memakai HP.', 'ing', 'People *looking* for cakes usually use their phones.'],
     ],
     siap: [['Terima kasih sudah menghubungi kami.', 'Thank you for contacting us.'], ['Boleh ceritakan tentang bisnis Anda?', 'Could you tell me about your business?'], ['Saya catat dulu, ya.', 'Let me write that down.'], ['Berapa kira-kira anggaran Anda?', 'What is your budget, roughly?'], ['Saya kirim rangkumannya hari ini.', "I'll send you a summary today."]],
     lawan: 'Maya, klien', dialog: [
@@ -357,6 +361,7 @@ const HARI = [
       ['Foto yang Anda punya bisa kami pakai.', 'subjek', 'We can use the photos *(that)* you have.'],
       ['Tahap yang pertama butuh empat minggu.', 'sifat', 'The *first* phase takes four weeks.'],
       ['Ada bagian yang ingin Anda ubah?', 'subjek', 'Is there any part *(that)* you want to change?', 'Is there anything you want to change?'],
+      ['Halaman yang berisi harga ada di akhir.', 'tempat', 'The page *with* the prices is at the end.'],
     ],
     siap: [['Saya jelaskan satu per satu.', 'Let me go through it step by step.'], ['Itu belum termasuk pajak.', "That doesn't include tax."], ['Pembayarannya dibagi dua.', 'The payment is in two parts.'], ['Silakan bertanya kapan saja.', 'Please stop me if you have a question.'], ['Bagaimana menurut Anda?', 'What do you think?']],
     lawan: 'Maya, klien', dialog: [
@@ -453,6 +458,7 @@ const HARI = [
       ['Ini langkah yang akan kami ambil.', 'subjek', 'These are the steps *(that)* we will take.', 'This is the step we will take.'],
       ['Pesanan yang hilang sudah kami temukan.', 'sifat', 'We have found the *missing* orders.', 'We found the orders that were lost.'],
       ['Yang terpenting, data pelanggan aman.', 'pembuka', '*The* most important *thing is* (that) the customer data is safe.'],
+      ['Pelanggan yang menunggu pesanan sudah kami telepon.', 'ing', 'We have called the customers *waiting* for their orders.'],
     ],
     siap: [['Saya benar-benar minta maaf.', "I'm really sorry about this."], ['Anda berhak kecewa.', 'You have every right to be upset.'], ['Itu kesalahan kami.', 'That was our mistake.'], ['Saya urus ini sekarang juga.', "I'll take care of it right now."], ['Terima kasih atas kesabaran Anda.', 'Thank you for your patience.']],
     lawan: 'Maya, klien', dialog: [
@@ -491,6 +497,7 @@ const HARI = [
       ['Kami masih menunggu jawaban yang pasti.', 'sifat', "We're still waiting for a *clear* answer.", "We're still waiting for a final answer."],
       ['Keputusan yang Anda ambil memengaruhi jadwal.', 'subjek', 'The decision *(that)* you make affects the schedule.'],
       ['Desain mana yang Anda pilih?', 'one', '*Which* design do you choose?', 'Which design do you prefer?'],
+      ['Desain yang berlatar biru lebih jelas.', 'tempat', 'The design *with* the blue background is clearer.'],
     ],
     siap: [['Sekadar mengingatkan.', 'Just a friendly reminder.'], ['Bisa Anda putuskan sebelum Rabu?', 'Could you decide by Wednesday?'], ['Tanpa jawaban, jadwalnya akan mundur.', 'Without an answer, the date will move.'], ['Menurut saya, ini pilihan terbaik.', 'In my opinion, this is the best option.'], ['Kalau setuju, kita lanjut.', "If you agree, we'll continue."]],
     lawan: 'Maya, klien', dialog: [
@@ -506,7 +513,7 @@ const HARI = [
     baca: 'The first minute of a presentation is the hardest. Do not start with "Sorry for my English." Start with a problem that people know. Then say what you will talk about and how long it takes. Speak slowly, look at one person, and stop for a second after each idea. Silence feels long to you, but it helps the people listening.',
     kunci: ['the first minute', 'a problem people know', 'how long', 'stop for a second', 'silence helps'],
     kalimat: [
-      ['Yang ingin saya bahas hari ini ada tiga.', 'pembuka', 'There are three things *(that)* I want to talk about today.', 'I want to talk about three things today.'],
+      ['Yang ingin saya bahas hari ini ada tiga.', 'subjek', 'There are three things *(that)* I want to talk about today.', 'I want to talk about three things today.'],
       ['Ini masalah yang kita semua kenal.', 'subjek', 'This is a problem *(that)* we all know.'],
       ['Yang menarik, solusinya sederhana.', 'pembuka', '*The* interesting *thing is* (that) the solution is simple.'],
       ['Orang yang mengantre bisa menunggu dua puluh menit.', 'ing', 'People *standing* in line can wait twenty minutes.', 'People waiting in line can wait for twenty minutes.'],
@@ -587,6 +594,7 @@ const HARI = [
       ['Saya bekerja dengan orang yang tinggal di luar negeri.', 'who', 'I work with people *who* live abroad.', 'I work with someone who lives abroad.'],
       ['Kalimat yang pendek lebih mudah dimengerti.', 'sifat', '*Short* sentences are easier to understand.'],
       ['Proyek yang berikutnya akan lebih besar.', 'sifat', 'The *next* project will be bigger.'],
+      ['Orang yang mendengarkan saya tersenyum.', 'ing', 'The people *listening* to me smiled.'],
     ],
     siap: [['Senang bekerja sama dengan Anda.', 'It was great working with you.'], ['Kabari saya kalau butuh sesuatu.', 'Let me know if you need anything.'], ['Saya sudah belajar banyak.', "I've learned a lot."], ['Mari tetap berhubungan.', "Let's keep in touch."], ['Sampai jumpa di proyek berikutnya.', 'See you on the next project.']],
     lawan: 'Maya, klien', dialog: [
@@ -607,6 +615,7 @@ const HARI = [
       ['Rumah yang saya tempati dekat pasar.', 'where', 'The house *where* I live is near the market.', 'The house I live in is near the market.'],
       ['Tahun yang kami pindah, saya berumur sepuluh.', 'where', 'The year *when* we moved, I was ten.', 'I was ten the year we moved.'],
       ['Ada warung yang makanannya enak sekali.', 'whose', 'There is a food stall *whose* food is really good.', 'There is a food stall with really good food.'],
+      ['Rumah yang di seberang sungai itu milik nenek saya.', 'tempat', 'The house *across* the river belongs to my grandmother.'],
     ],
     siap: [['Saya berasal dari Indonesia.', "I'm from Indonesia."], ['Saya besar di sana.', 'I grew up there.'], ['Dulu kami sering main di luar.', 'We used to play outside.'], ['Sekarang sudah banyak berubah.', 'It has changed a lot.'], ['Kamu harus berkunjung kapan-kapan.', 'You should visit someday.']],
     lawan: 'Kenalan baru', dialog: [
@@ -673,9 +682,9 @@ const HARI = [
       ['Okay, okay. Would you watch it twice?', 'Jawab jujur dengan alasan.', 'Probably yes, because I missed some details the first time.'],
     ],
     tugas: { soal: 'Rekomendasikan film, buku, atau game kepada orang yang ragu.', syarat: ['Ringkas cerita tanpa membocorkan akhirnya', 'Pakai “whose” sekali dan “who” dua kali', 'Sebut satu kekurangan dengan jujur'],
-      contoh: "If you have a free evening, try this book. It's about a woman whose brother disappears on a normal Monday morning. She is a teacher who has never broken a rule, but now she has to lie to find him. The people who help her are not always honest, and that makes it exciting. I have to say, the first two chapters are slow. But after that, I couldn't stop. I read until two in the morning. If you like stories about family and secrets, this one is for you." } },
+      contoh: "If you have a free evening, try this book. It's about a woman whose brother disappears on a normal Monday morning. She is a teacher who has never broken a rule, but now she has to lie to find him. The people who help her are not always honest, and that makes it exciting. I have to say, the first two chapters are slow. But after that, I couldn't stop. I read_ until two in the morning. If you like stories about family and secrets, this one is for you." } },
   { judul: 'Kabar dan gosip sehat', pola: 'pasif',
-    baca: 'News travels fast in an office. A message sent to one person is read by ten people before lunch. Some stories told in the kitchen are true, but many are not. If you hear something about a person, ask yourself one question: would I say this if they were here? If the answer is no, change the topic. Trust built over years can disappear in one minute.',
+    baca: 'News travels fast in an office. A message sent to one person is read_ by ten people before lunch. Some stories told in the kitchen are true, but many are not. If you hear something about a person, ask yourself one question: would I say this if they were here? If the answer is no, change the topic. Trust built over years can disappear in one minute.',
     kunci: ['travels fast', 'before lunch', 'true or not', 'one question', 'change the topic'],
     kalimat: [
       ['Pesan yang dikirim tadi pagi salah.', 'pasif', 'The message *sent* this morning was wrong.', 'The message that was sent this morning was wrong.'],
@@ -683,6 +692,7 @@ const HARI = [
       ['Orang yang dibicarakan ada di belakangmu.', 'subjek', "The person *(that)* you're talking about is behind you."],
       ['Keputusan yang dibuat kemarin sudah final.', 'pasif', 'The decision *made* yesterday is final.', 'The decision that was made yesterday is final.'],
       ['Saya dengar kabar yang bagus tentangmu.', 'sifat', 'I heard *good* news about you.', 'I heard some good news about you.'],
+      ['Rekan yang berdiri di belakangmu mendengar semuanya.', 'ing', 'The colleague *standing* behind you heard everything.'],
     ],
     siap: [['Sudah dengar kabarnya?', 'Have you heard the news?'], ['Saya tidak tahu itu benar atau tidak.', "I don't know if it's true."], ['Lebih baik tanya orangnya langsung.', "It's better to ask them directly."], ['Ngomong-ngomong, bagaimana proyekmu?', 'By the way, how is your project?'], ['Selamat atas promosinya!', 'Congratulations on your promotion!']],
     lawan: 'Rekan kerja', dialog: [
@@ -692,7 +702,7 @@ const HARI = [
       ['Good! The design I sent last week was approved.', 'Beri selamat dan tanya lanjutannya.', 'Congratulations! What is the next step?'],
     ],
     tugas: { soal: 'Ceritakan kembali satu berita yang kamu baca minggu ini.', syarat: ['Siapa, apa, kapan, di mana', 'Pakai “... sent/made/told/written” minimal dua kali', 'Pisahkan fakta dan pendapatmu'],
-      contoh: "I read an interesting story this week. A small library in a village got two thousand books sent by people from other cities. It started with a short video made by a student. She only wanted fifty books for her class. Those are the facts. In my opinion, this story shows that people like to help when the request is simple and clear. I also think the library now has a new problem: where to put all those books!" } },
+      contoh: "I read_ an interesting story this week. A small library in a village got two thousand books sent by people from other cities. It started with a short video made by a student. She only wanted fifty books for her class. Those are the facts. In my opinion, this story shows that people like to help when the request is simple and clear. I also think the library now has a new problem: where to put all those books!" } },
   // ---------- Bagian 8 ----------
   { judul: 'Kerja dari rumah', pola: 'where',
     baca: 'Working from home sounds easy, but it needs rules. I have a corner where I only work. When I leave that corner, the work day is over. I tell my team the hours when I am online. I also write more than before, because nobody can see that I am stuck. The quiet is good for hard tasks, but I miss the short chats near the coffee machine.',
@@ -722,6 +732,7 @@ const HARI = [
       ['Kita cari jam yang adil untuk semua.', 'that', "Let's find a time *that* is fair for everyone."],
       ['Rekan yang tinggal di Berlin baru bangun.', 'who', 'My colleague *who* lives in Berlin just woke up.', 'My colleague in Berlin just woke up.'],
       ['Rekaman yang dibagikan bisa ditonton nanti.', 'pasif', 'You can watch the *shared* recording later.', 'You can watch the recording later.'],
+      ['Rekan saya yang di Berlin sudah tidur.', 'tempat', 'My colleague *in* Berlin is already asleep.'],
     ],
     siap: [['Itu jam berapa di tempatmu?', 'What time is that for you?'], ['Di sini sudah tengah malam.', "It's already midnight here."], ['Tolong direkam, ya.', 'Please record the meeting.'], ['Saya baca catatannya besok pagi.', "I'll read the notes tomorrow morning."], ['Kita bergantian saja.', "Let's take turns."]],
     lawan: 'Rekan di Berlin', dialog: [
@@ -752,7 +763,7 @@ const HARI = [
     tugas: { soal: 'Jelaskan budaya kerja di Indonesia kepada rekan asing yang akan bekerja denganmu.', syarat: ['Tiga hal yang mungkin membuatnya bingung', 'Satu saran untuk tiap hal', 'Hindari kata “always” dan “never”'],
       contoh: "Welcome to the team! Let me tell you a few things that may surprise you. First, people here often say 'we'll try' when they mean 'it's difficult'. So ask a second question, like 'What could stop us?' Second, small talk is important. Anyone who starts directly with work may sound cold, so ask about family or food first. Third, some people don't disagree in front of the boss. Send them a message after the meeting. These are only general things, and every person is different. Just ask, and most people will be happy to explain." } },
   { judul: 'Salah paham di chat', pola: 'pasif',
-    baca: 'A short message can sound angry, even when it is not. "Fine." is a good example. The words chosen in a hurry often create problems that take an hour to fix. If a chat becomes tense, stop typing and call. Start with the facts: "I read your message, and I want to understand it." Most fights started by text are finished in a two-minute call.',
+    baca: 'A short message can sound angry, even when it is not. "Fine." is a good example. The words chosen in a hurry often create problems that take an hour to fix. If a chat becomes tense, stop typing and call. Start with the facts: "I read_ your message, and I want to understand it." Most fights started by text are finished in a two-minute call.',
     kunci: ['sounds angry', 'in a hurry', 'stop typing', 'start with the facts', 'two-minute call'],
     kalimat: [
       ['Pesan yang ditulis terburu-buru sering salah dipahami.', 'pasif', 'Messages *written* in a hurry are often misunderstood.'],
@@ -763,7 +774,7 @@ const HARI = [
     ],
     siap: [['Boleh saya telepon sebentar?', 'Can I call you for a minute?'], ['Saya mau meluruskan sesuatu.', 'I want to clear something up.'], ['Maaf kalau pesan saya terdengar kasar.', 'Sorry if my message sounded rude.'], ['Tidak apa-apa, saya mengerti.', "It's okay, I understand."], ['Syukurlah kita sudah bicara.', "I'm glad we talked."]],
     lawan: 'Rekan kerja', dialog: [
-      ['Hey, you wanted to talk?', 'Jelaskan alasan menelepon dengan tenang.', 'Yes, I want to clear something up. I read your message this morning.'],
+      ['Hey, you wanted to talk?', 'Jelaskan alasan menelepon dengan tenang.', 'Yes, I want to clear something up. I read_ your message this morning.'],
       ['Which one?', 'Sebut pesannya dan perasaanmu, tanpa menuduh.', 'The one about my report. You wrote "Fine." and I thought you were upset.'],
       ["Oh! No, I was on the train. I really meant it's fine.", 'Tunjukkan lega dan minta kejelasan.', "Oh, I'm glad we talked. Is there anything you want me to change?"],
       ['Actually, yes. The title is a bit long.', 'Terima masukan itu.', "Thanks, that's helpful. I'll make it shorter today."],
@@ -799,6 +810,7 @@ const HARI = [
       ['Pasien yang janjinya dibatalkan harus diberi tahu.', 'whose', 'Patients *whose* appointments are canceled must be told.'],
       ['Pertanyaan yang paling sering ditanyakan apa?', 'sifat', "What is the *most common* question?", 'Which question do people ask most often?'],
       ['Ini satu langkah yang saya usulkan.', 'subjek', 'This is the one step *(that)* I suggest.', 'This is the next step I suggest.'],
+      ['Klinik yang di sebelah stasiun selalu ramai.', 'tempat', 'The clinic *next to* the station is always busy.'],
     ],
     siap: [['Saya tahu waktu Anda terbatas.', 'I know your time is limited.'], ['Saya langsung ke intinya.', "I'll get straight to the point."], ['Hanya dua pertanyaan.', 'I only have two questions.'], ['Kita punya tiga menit lagi.', 'We have three minutes left.'], ['Boleh saya kirim sisanya lewat email?', 'Can I send you the rest by email?']],
     lawan: 'Omar, klien', dialog: [
@@ -818,6 +830,7 @@ const HARI = [
       ['Informasi yang disimpan di server terkunci.', 'pasif', 'The information *saved* on the server is locked.', 'The information stored on the server is locked.'],
       ['Siapa pun yang keluar dari klinik kehilangan akses.', 'siapapun', '*Anyone who* leaves the clinic loses access.'],
       ['Kami menghapus data yang tidak dibutuhkan lagi.', 'that', 'We delete data *that* is no longer needed.', "We delete data we don't need anymore."],
+      ['Perawat yang memakai komputer itu harus keluar dulu.', 'ing', 'The nurse *using* that computer must log out first.'],
     ],
     siap: [['Itu kekhawatiran yang wajar.', "That's a fair concern."], ['Saya jelaskan cara kerjanya.', 'Let me explain how it works.'], ['Data itu tidak dijual ke siapa pun.', "We don't sell the data to anyone."], ['Anda bisa menghapusnya kapan saja.', 'You can delete it at any time.'], ['Saya tidak mau menjanjikan yang mustahil.', "I don't want to promise something impossible."]],
     lawan: 'Omar, klien', dialog: [
@@ -914,6 +927,7 @@ const HARI = [
       ['Ada hal yang ingin kamu pelajari tahun ini?', 'subjek', 'Is there anything *(that)* you want to learn this year?'],
       ['Tugas yang membuatmu bosan yang mana?', 'that', 'Which is the task *that* bores you?', 'Which task bores you?'],
       ['Satu hal yang akan saya lakukan adalah bicara dengan Omar.', 'subjek', 'One thing *(that)* I will do is talk to Omar.'],
+      ['Saya melihat banyak orang yang bekerja sampai malam.', 'ing', 'I see a lot of people *working* until late.'],
     ],
     siap: [['Ini waktumu, bukan waktu saya.', 'This is your time, not mine.'], ['Ceritakan lebih banyak.', 'Tell me more about that.'], ['Kedengarannya berat.', 'That sounds hard.'], ['Bagaimana saya bisa mendukungmu?', 'How can I support you?'], ['Ini tetap di antara kita.', 'This stays between us.']],
     lawan: 'Anggota tim', dialog: [
@@ -1067,6 +1081,7 @@ const HARI = [
       ['Bukti yang kamu berikan meyakinkan saya.', 'subjek', 'The proof *(that)* you gave convinced me.', 'The evidence you gave me convinced me.'],
       ['Apa yang bisa mengubah pikiranmu?', 'pembuka', '*What* would change your mind?', 'What could change your mind?'],
       ['Ada sisi lain yang perlu kita lihat.', 'subjek', 'There is another side *(that)* we need to see.', 'There is another side we should look at.'],
+      ['Orang yang duduk di depan saya tidak setuju.', 'ing', 'The person *sitting* in front of me disagreed.'],
     ],
     siap: [['Saya setuju sebagian.', 'I partly agree.'], ['Boleh saya menantang ide itu?', 'Can I challenge that idea?'], ['Dari mana angka itu?', 'Where does that number come from?'], ['Kamu berhasil meyakinkan saya.', "You've convinced me."], ['Kita sepakat untuk tidak sepakat.', "Let's agree to disagree."]],
     lawan: 'Rekan yang yakin', dialog: [
@@ -1125,6 +1140,7 @@ const HARI = [
       ['Penumpang yang duduk di jendela tolong naik dulu.', 'ing', 'Passengers *sitting* by the window, please board first.'],
       ['Penerbangan yang berikutnya jam berapa?', 'sifat', 'What time is the *next* flight?', 'When is the next flight?'],
       ['Hotel yang saya tempati dekat stasiun.', 'where', "The hotel *where* I'm staying is near the station.", "The hotel I'm staying at is near the station."],
+      ['Koper yang berpita merah itu punya saya.', 'tempat', 'The suitcase *with* the red ribbon is mine.'],
     ],
     siap: [['Permisi, ini antrean untuk apa?', 'Excuse me, what is this line for?'], ['Saya ke sini untuk liburan.', "I'm here on vacation."], ['Saya tinggal selama lima hari.', "I'm staying for five days."], ['Koper saya belum keluar.', "My suitcase hasn't come out."], ['Apakah penerbangannya terlambat?', 'Is the flight delayed?']],
     lawan: 'Petugas imigrasi', dialog: [
@@ -1139,11 +1155,12 @@ const HARI = [
     baca: 'I am looking for a room to rent. The first one has a window that does not open. The second one belongs to a woman whose son just moved abroad. It is bright, quiet, and a little expensive. Before I say yes, I ask what is included: water, electricity, and internet. I also take photos of everything that is already broken. A nice owner today can still forget what you agreed on next year.',
     kunci: ['a room to rent', 'does not open', 'bright and quiet', 'what is included', 'take photos'],
     kalimat: [
-      ['Saya mencari kamar yang dekat kantor.', 'that', "I'm looking for a room *that* is close to the office.", "I'm looking for a room close to the office."],
+      ['Saya mencari kamar yang dekat kantor.', 'that', "I'm looking for a room *that* is close_ to the office.", "I'm looking for a room close to the office."],
       ['Pemilik yang anaknya pindah menyewakan kamarnya.', 'whose', 'The owner *whose* son moved away is renting out his room.'],
       ['Barang yang sudah rusak saya foto.', 'that', 'I took photos of everything *that* is already broken.', 'I took photos of the things that are broken.'],
       ['Ada biaya yang belum termasuk?', 'that', "Are there any costs *that* aren't included?"],
       ['Tetangga yang tinggal di atas sering berisik.', 'ing', 'The neighbors *living* upstairs are often noisy.', 'The neighbors upstairs are often noisy.'],
+      ['Kamar yang berjendela besar lebih mahal.', 'tempat', 'The room *with* the big window is more expensive.'],
     ],
     siap: [['Berapa sewanya per bulan?', 'How much is the rent per month?'], ['Apakah listrik sudah termasuk?', 'Is electricity included?'], ['Boleh saya lihat dapurnya?', 'Can I see the kitchen?'], ['Keran ini bocor.', 'This tap is leaking.'], ['Kapan saya bisa pindah?', 'When can I move in?']],
     lawan: 'Pemilik rumah', dialog: [
@@ -1279,6 +1296,7 @@ const HARI = [
       ['Ide yang mendapat titik terbanyak menang.', 'that', 'The idea *that* gets the most dots wins.', 'The idea with the most dots wins.'],
       ['Orang yang pendiam sering punya ide bagus.', 'sifat', '*Quiet* people often have good ideas.', 'People who are quiet often have good ideas.'],
       ['Bagaimana kalau kita gabungkan dua yang ini?', 'one', 'What if we combine *these two*?', 'How about combining these two?'],
+      ['Ide yang di papan itu milik semua orang.', 'tempat', 'The ideas *on* the board belong to everyone.'],
     ],
     siap: [['Ya, dan kita bisa tambahkan musik.', 'Yes, and we could add music.'], ['Bagaimana kalau dibalik?', 'What if we do the opposite?'], ['Jangan dinilai dulu.', "Let's not judge it yet."], ['Saya kembangkan idemu, ya.', 'Let me build on your idea.'], ['Kita simpan dulu untuk nanti.', "Let's save that for later."]],
     lawan: 'Rekan satu tim', dialog: [
@@ -1298,6 +1316,7 @@ const HARI = [
       ['Aturan yang panjang tidak dibaca siapa pun.', 'sifat', 'Nobody reads *long* rules.'],
       ['Pemain yang diam mungkin tersesat.', 'who', 'A player *who* is silent may be lost.', 'A quiet player may be lost.'],
       ['Yang mereka lakukan lebih penting dari yang mereka katakan.', 'pembuka', '*What* they do matters more than *what* they say.'],
+      ['Pemain yang memegang kartu merah mulai duluan.', 'ing', 'The player *holding* the red card starts first.'],
     ],
     siap: [['Mainkan seolah saya tidak ada.', "Play as if I'm not here."], ['Saya tidak bisa menjawab itu dulu.', "I can't answer that yet."], ['Apa yang kamu coba lakukan?', 'What were you trying to do?'], ['Bagian mana yang paling seru?', 'Which part was the most fun?'], ['Masukanmu sangat membantu.', 'Your feedback is really helpful.']],
     lawan: 'Pemain', dialog: [
@@ -1375,6 +1394,7 @@ const HARI = [
       ['Bulan yang penjualannya paling tinggi adalah Mei.', 'where', 'The month *when* sales were highest was May.', 'The month with the highest sales was May.'],
       ['Angka yang tertulis di atas dalam ribuan.', 'pasif', 'The numbers *written* at the top are in thousands.'],
       ['Alasan yang pasti belum kami ketahui.', 'sifat', "We don't know the *exact* reason yet."],
+      ['Garis yang naik adalah penjualan online.', 'ing', 'The line *going* up is online sales.'],
     ],
     siap: [['Grafik ini menunjukkan penjualan kita.', 'This chart shows our sales.'], ['Naik sedikit di bulan Maret.', 'It went up a little in March.'], ['Turun tajam di bulan April.', 'It dropped sharply in April.'], ['Sejak itu stabil.', 'It has been stable since then.'], ['Ini masih dugaan.', 'This is still a guess.']],
     lawan: 'Atasan', dialog: [
@@ -1432,6 +1452,7 @@ const HARI = [
       ['Alat yang kita pakai sekarang masih cukup.', 'subjek', 'The tool *(that)* we use now is still good enough.'],
       ['Tiga alasan yang mendukung ini sederhana.', 'that', 'The three reasons *that* support this are simple.'],
       ['Orang yang sibuk hanya membaca judulnya.', 'sifat', '*Busy* people only read the title.', 'People who are busy only read the title.'],
+      ['Angka yang di halaman dua perlu dicek.', 'tempat', 'The numbers *on* page two need to be checked.'],
     ],
     siap: [['Langsung ke kesimpulannya.', "Let's go straight to the conclusion."], ['Ada tiga alasan.', 'There are three reasons.'], ['Rinciannya ada di halaman dua.', 'The details are on page two.'], ['Risikonya kecil.', 'The risk is small.'], ['Saya merekomendasikan pilihan ini.', 'I recommend this option.']],
     lawan: 'Direktur', dialog: [
@@ -1509,6 +1530,7 @@ const HARI = [
       ['Hidangan yang Anda rekomendasikan enak sekali.', 'subjek', 'The dish *(that)* you recommended is delicious.'],
       ['Ini masakan yang ibu saya biasa buat.', 'subjek', 'This is a dish *(that)* my mother used to make.'],
       ['Lain kali saya yang mengundang.', 'who', "Next time, I'm the one *who* invites you.", 'Next time, dinner is on me.'],
+      ['Hidangan yang di tengah meja untuk semua.', 'tempat', 'The dish *in* the middle of the table is for everyone.'],
     ],
     siap: [['Terima kasih sudah mengundang saya.', 'Thank you for inviting me.'], ['Saya tidak minum alkohol, tapi silakan saja.', "I don't drink alcohol, but please go ahead."], ['Apa makanan khas di sini?', 'What is the local specialty?'], ['Saya sudah kenyang, terima kasih.', "I'm full, thank you."], ['Malam ini menyenangkan sekali.', 'I had a wonderful evening.']],
     lawan: 'Klien, tuan rumah', dialog: [
@@ -1528,6 +1550,7 @@ const HARI = [
       ['Ini orang yang ingin saya kenalkan kepadamu.', 'subjek', "This is the person *(that)* I'd like you to meet."],
       ['Artikel yang saya lampirkan mungkin berguna.', 'subjek', 'The article *(that)* I attached might be useful.'],
       ['Teman yang hanya datang saat butuh cepat dilupakan.', 'who', 'People soon forget a friend *who* only calls for help.', 'People quickly forget friends who only call when they need something.'],
+      ['Teman saya yang tinggal di Jepang mengirim foto.', 'ing', 'My friend *living* in Japan sent me a photo.'],
     ],
     siap: [['Senang bertemu denganmu hari Selasa.', 'It was great meeting you on Tuesday.'], ['Saya langsung teringat kamu.', 'It made me think of you.'], ['Sudah lama tidak mengobrol.', "It's been a while since we talked."], ['Boleh saya kenalkan kalian berdua?', 'May I introduce you two?'], ['Tidak perlu membalas buru-buru.', 'No need to reply quickly.']],
     lawan: 'Kenalan dari acara', dialog: [
@@ -1586,6 +1609,7 @@ const HARI = [
       ['Hal yang tidak bisa dibeli adalah waktu.', 'subjek', "The one thing *(that)* you can't buy is time."],
       ['Pekerjaan yang bermakna membuat saya bangun pagi.', 'sifat', '*Meaningful* work gets me up in the morning.', 'Work that means something gets me up in the morning.'],
       ['Orang yang gajinya kecil bisa lebih bahagia.', 'whose', 'People *whose* salaries are small can be happier.', 'People with small salaries can be happier.'],
+      ['Orang yang punya banyak waktu luang merasa kaya.', 'tempat', 'People *with* a lot of free time feel rich.'],
     ],
     siap: [['Tergantung orangnya.', 'It depends on the person.'], ['Sampai titik tertentu, ya.', 'Up to a point, yes.'], ['Saya belum pernah memikirkannya begitu.', "I've never thought about it that way."], ['Di sisi lain, uang memberi rasa aman.', 'On the other hand, money gives you safety.'], ['Bagi saya, cukup itu cukup.', 'For me, enough is enough.']],
     lawan: 'Teman ngobrol', dialog: [
@@ -1616,7 +1640,7 @@ const HARI = [
     tugas: { soal: 'Sebutkan tiga hal yang boleh dilakukan mesin untukmu dan tiga hal yang tidak.', syarat: ['Alasan pribadi, bukan alasan umum', 'Satu contoh dari hidupmu', 'Akui satu ketidakkonsistenanmu'],
       contoh: "Three things a machine can do for me: remember birthdays, check my spelling, and find the fastest road. I don't feel poorer without them. Three things that I want to keep: saying sorry, choosing a gift, and telling my nephew a story before he sleeps. Last month I was tired, and I asked my phone for a story about a dragon. It was a good story, better than mine. But he fell asleep without laughing. The next night, I told him a bad one about a dragon who is afraid of soap, and he asked me for it again and again. Now, I have to be honest. I say that I want to choose gifts myself, but in December I clicked on the first thing the website showed me. So the line isn't as clear as I'd like." } },
   { judul: 'Lelah dan istirahat', pola: 'where',
-    baca: 'There was a week when I read the same email four times and could not say what it was about. I thought I was lazy, so I worked more. That is the trap. Tired people make slow decisions and then use the evening to repair them. A friend asked me, "When was the last day when you did nothing?" I could not remember. Rest is not a prize you get after the work. It is a part of the work.',
+    baca: 'There was a week when I read_ the same email four times and could not say what it was about. I thought I was lazy, so I worked more. That is the trap. Tired people make slow decisions and then use the evening to repair them. A friend asked me, "When was the last day when you did nothing?" I could not remember. Rest is not a prize you get after the work. It is a part of the work.',
     kunci: ['the same email', 'I thought I was lazy', 'the trap', 'the last day when', 'not a prize'],
     kalimat: [
       ['Ada minggu yang saya tidak bisa fokus sama sekali.', 'where', "There was a week *when* I couldn't focus at all."],
@@ -1624,6 +1648,7 @@ const HARI = [
       ['Tempat yang membuat saya tenang adalah dapur nenek.', 'where', "The place *where* I feel calm is my grandmother's kitchen."],
       ['Istirahat bukan hadiah yang harus diperoleh.', 'subjek', "Rest isn't a prize *(that)* you have to earn."],
       ['Hal kecil yang membantu saya adalah berjalan kaki.', 'that', 'A small thing *that* helps me is walking.'],
+      ['Saya iri pada orang yang tidur di kereta.', 'ing', 'I envy people *sleeping* on the train.'],
     ],
     siap: [['Saya butuh jeda.', 'I need a break.'], ['Akhir-akhir ini saya kewalahan.', "I've been overwhelmed lately."], ['Saya belajar berkata tidak.', "I'm learning to say no."], ['Jangan terlalu keras pada dirimu.', "Don't be so hard on yourself."], ['Mau jalan sebentar?', 'Do you want to go for a walk?']],
     lawan: 'Teman dekat', dialog: [
@@ -1679,7 +1704,7 @@ const HARI = [
     kalimat: [
       ['Angka yang saya harapkan berdasarkan pengalaman saya.', 'subjek', 'The number *(that)* I expect is based on my experience.'],
       ['Yang penting bagi saya bukan hanya gaji.', 'pembuka', '*What* matters to me is not only the salary.', "The salary isn't the only important thing for me."],
-      ['Tawaran yang kalian kirim sudah saya baca.', 'subjek', "I've read the offer *(that)* you sent.", 'I read the offer you sent.'],
+      ['Tawaran yang kalian kirim sudah saya baca.', 'subjek', "I've read_ the offer *(that)* you sent.", 'I read the offer you sent.'],
       ['Ada hal lain yang bisa kita bicarakan?', 'subjek', 'Is there anything else *(that)* we can discuss?', 'Is there something else we can talk about?'],
       ['Saya butuh kontrak yang jelas.', 'sifat', 'I need a *clear* contract.'],
     ],
@@ -1701,6 +1726,7 @@ const HARI = [
       ['Siapa pun yang bebas, tolong bantu Lisa.', 'siapapun', '*Anyone who* is free, please help Lisa.', 'Whoever is free, please help Lisa.'],
       ['Kabar yang berikutnya saya kirim jam sepuluh.', 'sifat', "I'll send the *next* update at ten."],
       ['Data yang hilang bisa dikembalikan.', 'sifat', 'We can restore the *lost* data.', 'The lost data can be restored.'],
+      ['Orang yang menelepon sekarang adalah Omar.', 'ing', 'The person *calling* now is Omar.'],
     ],
     siap: [['Tenang, kita urus satu per satu.', "Stay calm. We'll take it one by one."], ['Ini prioritas pertama kita.', 'This is our first priority.'], ['Saya belum tahu, tapi saya akan cari tahu.', "I don't know yet, but I'll find out."], ['Kabari saya setiap tiga puluh menit.', 'Update me every thirty minutes.'], ['Situasinya sudah terkendali.', 'The situation is under control.']],
     lawan: 'Omar, klien', dialog: [
@@ -1749,4 +1775,21 @@ const HARI = [
     ],
     tugas: { soal: 'Tugas akhir: bicara empat menit tentang perjalananmu dan rencana enam bulan ke depan, lalu ulangi tugas hari 1.', syarat: ['Satu kesulitan, satu kemajuan, satu rencana dengan tanggal', 'Pakai minimal delapan pola pengganti “yang”', 'Cari satu orang sungguhan untuk diajak bicara minggu ini'],
       contoh: "Three months ago, I was a person who could read English but couldn't speak it. I knew the words, but every sentence became a puzzle. The hardest word for me was a small one that English doesn't have. The day when I stopped translating was the day when things changed. I began to use short sentences, and people understood me. What helped me most was my own voice, recorded and played again, even when I didn't like it. I still make mistakes, and I still forget words, but I don't stop. In the next six months, I want to do three things: speak with a friend every Saturday, lead one meeting in English, and give a short talk in June. Anyone who wants to practice with me is welcome. Thank you for listening, and see you in June." } },
+]
+
+// Kerangka bicara untuk tugas rekaman. Satu huruf per hari: c cerita, j jelaskan, p percakapan, o pendapat, s presentasi.
+const KERANGKA = {
+  c: ['Let me tell you about something that happened to me.', 'At first, everything looked fine.', 'Then something changed.', 'What made it hard was the timing.', 'In the end, what I learned is this.'],
+  j: ['Let me explain this in a simple way.', 'The first thing you need to know is this.', 'For example, imagine a normal day.', 'The part that people often forget is this one.', 'So, the main point is simple.'],
+  p: ['Hi, thanks for taking the time to talk.', "The reason I'm calling is simple.", 'What I understand so far is this.', 'There are two options that we can try.', 'So, the next step is this. Does that sound okay?'],
+  o: ['In my opinion, the answer is not simple.', 'The main reason is this.', 'For example, someone I know had the same problem.', 'Some people think the opposite, and I understand why.', 'So, this is what I believe.'],
+  s: ['Today I want to talk about one problem.', 'There are three things that I want to show you.', 'What surprised me is the result.', 'That brings me to the next point.', 'If you remember only one thing, remember this.'],
+}
+const JENIS_TUGAS = 'jpppcjpjpc' + 'pojspppjps' + 'pppppsscos' + 'cccocjpjpj' + 'pjspsppppp' + 'ospcoppppp' + 'pjppposojo' + 'sppospjpps' + 'coocccppsc'
+
+const NYAMBUNG = [
+  { judul: 'Kata kecil melemah', cara: 'Kata seperti “and”, “to”, “can”, “of”, “for” diucapkan cepat dan lemah. Vokalnya menjadi “e” seperti pada “besar”.', contoh: ['I can talk to them for a minute.', 'A cup of tea and a small cake.'] },
+  { judul: 'Kata isi ditekan', cara: 'Beri tekanan pada kata benda, kata kerja, dan kata sifat (HURUF BESAR). Kata lain lewat saja. Inilah yang membuat bahasa Inggris berirama.', contoh: ['The game that I made has a timer.', 'I want to finish the report today.'] },
+  { judul: 'Akhir kata menyambung', cara: 'Bunyi mati di akhir kata pindah ke vokal berikutnya. Tanda ‿ berarti jangan berhenti di sana.', contoh: ['This is an easy example.', 'Send it at eight.'] },
+  { judul: 'Kapan tidak melemah', cara: 'Di akhir kalimat, kata kecil diucapkan penuh. Bentuk “not” juga selalu jelas: “can” lemah, “can’t” kuat.', contoh: ['Yes, I can.', "I can help, but I can't stay late."] },
 ]

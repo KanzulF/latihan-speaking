@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan speaking</title>
-<meta name="description" content="Latihan bicara bahasa Inggris 30 menit per hari untuk penutur bahasa Indonesia.">
+<meta name="description" content="Latihan bicara bahasa Inggris 40 menit per hari untuk penutur bahasa Indonesia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="lewati" href="#isi">Langsung ke isi</a>
 <header>
   <h1>Latihan speaking</h1>
   <p id="kemajuan"></p>
@@ -31,15 +32,21 @@
     </ul>
     <p>Panduan ini disusun dari kamus pengucapan CMU (aksen Amerika), jadi tetap perkiraan. Kalau ragu, ikuti suara contohnya.</p>
   </details>
+  <details id="nyambung">
+    <summary>Ucapan yang nyambung dan wajar</summary>
+    <p>Kartu kata menunjukkan bentuk penuh. Dalam percakapan, kata-kata itu berubah. Baris “Nyambung” disusun otomatis, jadi anggap sebagai perkiraan dan ikuti suara contohnya.</p>
+    <div id="materi-nyambung"></div>
+  </details>
   <details>
     <summary>Semua pengganti “yang”</summary>
     <dl id="pola"></dl>
   </details>
   <p>Kalau bingung di tengah kalimat, pecah menjadi dua: “I made a game. It has a timer.”</p>
-  <p>Kemajuan disimpan di browser ini. Rekaman tidak disimpan dan hilang saat kamu pindah hari atau menutup halaman.</p>
+  <p>Kemajuan disimpan di browser ini. Rekaman tidak ikut disimpan, jadi unduh yang ingin kamu dengarkan lagi, terutama rekaman hari 1.</p>
 </footer>
 <script src="data.js"></script>
 <script src="ucap.js"></script>
+<script src="cepat.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

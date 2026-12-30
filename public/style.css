@@ -60,3 +60,9 @@ dd { margin: 0; }
 .soal-tugas { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 .contoh .aksi { margin-bottom: .75rem; }
 #tugas > .lihat { margin-top: 1rem; }
+.cepat { margin: .25rem 0 .75rem; }
+.lewati { position: absolute; left: -999px; }
+.lewati:focus { left: .5rem; top: .5rem; z-index: 1; padding: .5rem; background: var(--kertas); }
+footer h3 { margin-top: 1.25rem; font-size: 1.125rem; color: var(--tinta); }
+.rekaman a { display: inline-flex; align-items: center; min-height: 44px; }
+a { color: var(--biru); }

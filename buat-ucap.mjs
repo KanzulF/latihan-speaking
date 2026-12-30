@@ -18,7 +18,7 @@ react ri-ÉKT|read riid|reads riidz|red réd|restaurant RÉS-te-rant|room rum|ru
 table TÉI-bel|talk tok|talking TO-king|teacher TII-cer|teaches TII-ciz|team tiim|tell tél|that dhét|the dhe|them dhém|there dhér|thing thing|things thingz|think think|this dhis|timer TAI-mer|to tu|together te-GÉ-dher|too tu|town taun|try trai
 under AN-der|understand an-der-STÉND|use yuz|uses YU-ziz|very VÉ-ri|wall wol|want want|was waz|we wii|week wiik|well wél|what wat|which wic|white wait|who hu|window WIN-dou|wins winz|with with|woman WU-men|won wan|work werk|works werks|writes raits|wrong rong|wrote rout|you yu
 putting PU-ting|sometimes SAM-taimz|weekend WIIK-énd|weekends WIIK-éndz|arrived e-RAIVD|arrives e-RAIVZ|correctly ke-RÉKT-li|interrupted in-te-RAP-tid|outside aut-SAID|halfway héf-WÉI|thirty THER-ti|cause koz|here hir|hear hir|without with-AUT|document DA-kyu-ment|popular PA-pyu-ler|tomorrow te-MO-rou|usually YU-zyu-e-li|company KAM-pe-ni|warranty WO-ren-ti|immediately i-MII-di-et-li|probably PRA-beb-li|learned lernd
-fourteenth for-TIINTH|clothes klouz|review ri-VYU|hurry HA-ri|worry WA-ri|restaurants RÉS-te-rants|hm hem|haha ha-HA|budi BU-di|hmm hem|record ri-KORD|minute MI-nit|excuse iks-KYUS|used yuzd|update AP-déit|close klouz/klous|presenting pri-ZÉN-ting
+fourteenth for-TIINTH|clothes klouz|review ri-VYU|hurry HA-ri|worry WA-ri|restaurants RÉS-te-rants|hm hem|haha ha-HA|budi BU-di|hmm hem|record ri-KORD|minute MI-nit|excuse iks-KYUS|used yuzd|update AP-déit|close klouz|lead liid|presenting pri-ZÉN-ting
 `.trim().split(/[|\n]/).map(p => p.trim().split(/ (.*)/).slice(0, 2))
 
 const VOKAL = { AA: 'a', AE: 'é', AO: 'o', AW: 'au', AY: 'ai', EH: 'é', ER: 'er', EY: 'éi', IH: 'i', OW: 'ou', OY: 'oi', UH: 'u', UW: 'u' }
@@ -49,8 +49,9 @@ export function eja(arpabet) {
   }).join('-')
 }
 
-const { HARI, POLA } = new Function(readFileSync('public/data.js', 'utf8') + 'return { HARI, POLA }')()
+const { HARI, KERANGKA, NYAMBUNG } = new Function(readFileSync('public/data.js', 'utf8') + 'return { HARI, KERANGKA, NYAMBUNG }')()
 const teks = HARI.flatMap(h => [h.baca, h.tugas.contoh, ...h.kalimat.map(k => k[2]), ...h.siap.map(s => s[1]), ...h.dialog.flatMap(d => [d[0], d[2]])])
+  .concat(...Object.values(KERANGKA), ...NYAMBUNG.map(b => b.contoh))
 const kata = [...new Set(teks.join(' ').toLowerCase().match(/[a-z]+(?:'[a-z]+)*/g))].sort()
 const manual = Object.fromEntries(MANUAL)
 const hilang = kata.filter(k => !manual[k] && !dictionary[k])
