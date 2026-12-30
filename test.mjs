@@ -3,9 +3,9 @@ import assert from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 const f = n => readFileSync(new URL('public/' + n, import.meta.url), 'utf8')
-const { POLA, HARI, MINGGU, UCAP } = new Function(f('data.js') + f('ucap.js') + 'return { POLA, HARI, MINGGU, UCAP }')()
+const { POLA, HARI, BAGIAN, UCAP } = new Function(f('data.js') + f('ucap.js') + 'return { POLA, HARI, BAGIAN, UCAP }')()
 
-assert.equal(HARI.length, MINGGU.length * 5)
+assert.equal(HARI.length, BAGIAN.length * 5)
 for (const h of HARI) {
   assert(POLA[h.pola], h.judul)
   assert.deepEqual([h.kunci, h.kalimat, h.siap, h.dialog, h.tugas.syarat].map(x => x.length), [5, 5, 5, 4, 3], h.judul)
@@ -32,6 +32,7 @@ async function halaman() {
 async function semuaHari(dari, sampai) {
   const hal = await halaman()
   for (let n = dari; n < sampai; n++) {
+    await hal.evaluate(() => document.querySelectorAll('#hari details').forEach(d => { d.open = true }))
     await hal.click(`#hari [data-n="${n}"]`)
     await hal.evaluate(() => {
       document.querySelectorAll('.lihat').forEach(b => b.click())
@@ -66,7 +67,7 @@ async function alur() {
   assert.match(await hal.innerText('#tugas > .hasil'), /Bandingkan/)
   await hal.click('#tandai')
   await hal.reload()
-  assert.match(await hal.innerText('#kemajuan'), /^1 dari 30/)
+  assert.match(await hal.innerText('#kemajuan'), /^1 dari 90/)
   assert.match(await hal.innerText('.pola h2'), /^Hari 2/)
   if (process.argv[3]) {
     await hal.click('#percakapan .lihat')
@@ -75,7 +76,7 @@ async function alur() {
 }
 
 try {
-  await Promise.all([semuaHari(0, 15), semuaHari(15, 30), alur()])
+  await Promise.all([semuaHari(0, 30), semuaHari(30, 60), semuaHari(60, 90), alur()])
   assert.deepEqual(galat, [])
 } finally { await browser.close() }
 console.log('Isi dan alur browser lolos')

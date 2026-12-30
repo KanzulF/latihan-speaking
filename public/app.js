@@ -1,6 +1,6 @@
 const $ = (s, el = document) => el.querySelector(s)
 const KUNCI = 'latihan-speaking-30'
-const PER_MINGGU = 5
+const PER_BAGIAN = 5
 const stabilo = s => s.replace(/\*([^*]+)\*/g, '<mark>$1</mark>').replace(/\[([^|\]]*)[^\]]*\]/g, '$1')
 const stabiloYang = s => s.replace(/\byang\b/gi, '<mark>$&</mark>')
 const polos = s => stabilo(s).replace(/<[^>]*>|[()]/g, '')
@@ -111,11 +111,16 @@ function pasangRekaman(bagian, batas) {
 function gambarMenu() {
   const selesai = bacaSelesai()
   $('#kemajuan').textContent = `${selesai.length} dari ${HARI.length} hari selesai`
-  $('#hari').innerHTML = MINGGU.map((nama, m) => `<div><p>Minggu ${m + 1}: ${nama}</p><div>${
-    HARI.slice(m * PER_MINGGU, (m + 1) * PER_MINGGU).map((h, i) => {
-      const n = m * PER_MINGGU + i, s = selesai.includes(n)
+  const bagian = BAGIAN.map((nama, m) => `<div><p>Bagian ${m + 1}: ${nama}</p><div>${
+    HARI.slice(m * PER_BAGIAN, (m + 1) * PER_BAGIAN).map((h, i) => {
+      const n = m * PER_BAGIAN + i, s = selesai.includes(n)
       return `<button data-n="${n}" class="${s ? 'selesai' : ''}" ${n === aktif ? 'aria-current="true"' : ''} aria-label="Hari ${n + 1}, ${h.judul}${s ? ', selesai' : ''}">${s ? '✓ ' : ''}${n + 1}</button>`
-    }).join('')}</div></div>`).join('')
+    }).join('')}</div></div>`)
+  const perBulan = PER_BAGIAN * 6
+  $('#hari').innerHTML = [0, 1, 2].map(b => `<details ${Math.floor(aktif / perBulan) === b ? 'open' : ''}>
+    <summary>Bulan ${b + 1} (${selesai.filter(n => Math.floor(n / perBulan) === b).length} dari ${perBulan} selesai)</summary>
+    <div class="bulan">${bagian.slice(b * 6, b * 6 + 6).join('')}</div>
+  </details>`).join('')
 }
 
 const kartuKata = teks => `<div class="ucapan">${teks.match(/[a-z]+(?:'[a-z]+)*/gi).map(k =>
@@ -139,7 +144,7 @@ function buka(n) {
   window.speechSynthesis?.cancel()
   aktif = n
   const h = HARI[n], p = POLA[h.pola]
-  const menitRekam = n >= 15 ? 3 : 2
+  const menitRekam = n >= 60 ? 4 : n >= 15 ? 3 : 2
   gambarMenu()
   $('#isi').innerHTML = `
     <div class="pola">

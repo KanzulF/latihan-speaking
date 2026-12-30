@@ -18,7 +18,7 @@ react ri-ÉKT|read riid|reads riidz|red réd|restaurant RÉS-te-rant|room rum|ru
 table TÉI-bel|talk tok|talking TO-king|teacher TII-cer|teaches TII-ciz|team tiim|tell tél|that dhét|the dhe|them dhém|there dhér|thing thing|things thingz|think think|this dhis|timer TAI-mer|to tu|together te-GÉ-dher|too tu|town taun|try trai
 under AN-der|understand an-der-STÉND|use yuz|uses YU-ziz|very VÉ-ri|wall wol|want want|was waz|we wii|week wiik|well wél|what wat|which wic|white wait|who hu|window WIN-dou|wins winz|with with|woman WU-men|won wan|work werk|works werks|writes raits|wrong rong|wrote rout|you yu
 putting PU-ting|sometimes SAM-taimz|weekend WIIK-énd|weekends WIIK-éndz|arrived e-RAIVD|arrives e-RAIVZ|correctly ke-RÉKT-li|interrupted in-te-RAP-tid|outside aut-SAID|halfway héf-WÉI|thirty THER-ti|cause koz|here hir|hear hir|without with-AUT|document DA-kyu-ment|popular PA-pyu-ler|tomorrow te-MO-rou|usually YU-zyu-e-li|company KAM-pe-ni|warranty WO-ren-ti|immediately i-MII-di-et-li|probably PRA-beb-li|learned lernd
-hmm hem|record ri-KORD|minute MI-nit|excuse iks-KYUS|used yuzd|update AP-déit|close klouz|presenting pri-ZÉN-ting
+fourteenth for-TIINTH|clothes klouz|review ri-VYU|hurry HA-ri|worry WA-ri|restaurants RÉS-te-rants|hm hem|haha ha-HA|budi BU-di|hmm hem|record ri-KORD|minute MI-nit|excuse iks-KYUS|used yuzd|update AP-déit|close klouz/klous|presenting pri-ZÉN-ting
 `.trim().split(/[|\n]/).map(p => p.trim().split(/ (.*)/).slice(0, 2))
 
 const VOKAL = { AA: 'a', AE: 'é', AO: 'o', AW: 'au', AY: 'ai', EH: 'é', ER: 'er', EY: 'éi', IH: 'i', OW: 'ou', OY: 'oi', UH: 'u', UW: 'u' }
@@ -35,6 +35,11 @@ export function eja(arpabet) {
     while (kini.akhir.length && kini.akhir.at(-1) !== 'NG' && AWALAN.test([kini.akhir.at(-1), ...awal].join(' '))) awal.unshift(kini.akhir.pop())
     suku.push({ awal, vokal: f, akhir: [] })
   }
+  // "ar-rive": bunyi r di antara dua vokal membuka suku berikutnya (e-RAIV, bukan er-AIV)
+  suku.forEach((k, i) => {
+    const lanjut = suku[i + 1]
+    if (k.vokal === 'ER0' && !k.akhir.length && lanjut && !lanjut.awal.length) { k.vokal = 'AH0'; lanjut.awal.push('R') }
+  })
   const huruf = k => KONSONAN[k] || k.toLowerCase()
   return suku.map(({ awal, vokal, akhir }) => {
     const v = vokal.slice(0, 2), tekan = vokal[2]
